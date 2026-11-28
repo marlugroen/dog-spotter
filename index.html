@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dog Spotter</title>
+  <meta name="theme-color" content="#ffc4dc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Dog Spotter">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <!-- Original puppy mascot -->
+      <svg class="mascot" viewBox="0 0 120 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <g stroke="#8a5a44" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <ellipse cx="21" cy="46" rx="14" ry="26" fill="#e8b48a" transform="rotate(14 21 46)"/>
+          <ellipse cx="99" cy="46" rx="14" ry="26" fill="#e8b48a" transform="rotate(-14 99 46)"/>
+          <ellipse cx="60" cy="58" rx="40" ry="36" fill="#fff3e6"/>
+        </g>
+        <ellipse cx="60" cy="72" rx="17" ry="12" fill="#ffffff" stroke="#8a5a44" stroke-width="2.5"/>
+        <circle cx="44" cy="52" r="4.6" fill="#4a2c2a"/>
+        <circle cx="76" cy="52" r="4.6" fill="#4a2c2a"/>
+        <circle cx="45.6" cy="50.4" r="1.4" fill="#fff"/>
+        <circle cx="77.6" cy="50.4" r="1.4" fill="#fff"/>
+        <ellipse cx="60" cy="65" rx="6" ry="4.4" fill="#4a2c2a"/>
+        <path d="M60 69.4 V73 M60 73 Q54 79 49 74 M60 73 Q66 79 71 74" fill="none" stroke="#4a2c2a" stroke-width="2.4" stroke-linecap="round"/>
+        <ellipse cx="33" cy="66" rx="7" ry="4.6" fill="#ff9ec6" opacity=".7"/>
+        <ellipse cx="87" cy="66" rx="7" ry="4.6" fill="#ff9ec6" opacity=".7"/>
+        <!-- little daisy on the ear -->
+        <g transform="translate(24 26)">
+          <circle cx="0" cy="-6" r="4.2" fill="#fff" stroke="#e0559a" stroke-width="1.4"/>
+          <circle cx="6" cy="-2" r="4.2" fill="#fff" stroke="#e0559a" stroke-width="1.4"/>
+          <circle cx="4" cy="5" r="4.2" fill="#fff" stroke="#e0559a" stroke-width="1.4"/>
+          <circle cx="-4" cy="5" r="4.2" fill="#fff" stroke="#e0559a" stroke-width="1.4"/>
+          <circle cx="-6" cy="-2" r="4.2" fill="#fff" stroke="#e0559a" stroke-width="1.4"/>
+          <circle cx="0" cy="0" r="3.6" fill="#ffd54a" stroke="#e0a800" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <h1><span class="spark" aria-hidden="true">✦</span> Dog Spotter <span class="spark" aria-hidden="true">✦</span></h1>
+      <p id="status" class="status" role="status" aria-live="polite">Loading the dog brain…</p>
+    </header>
+
+    <section class="stage" id="stage">
+      <video id="video" playsinline muted autoplay aria-label="Live camera view"></video>
+      <img id="photo" alt="The photo being identified" hidden>
+      <div class="placeholder" id="placeholder">
+        <span class="big" aria-hidden="true">♡ ✿ ♡</span>
+        <span>Tap “Start camera” to find a doggy friend!</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="startBtn" class="primary">Start camera</button>
+      <button id="snapBtn" class="primary" hidden>Identify breed</button>
+      <button id="againBtn" hidden>Try again</button>
+      <button id="rotateBtn" hidden>Rotate <span aria-hidden="true">⟳</span></button>
+      <button id="chooseBtn" type="button">Choose photo</button>
+      <input id="fileInput" type="file" accept="image/*" hidden>
+    </section>
+
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer>
+      <p class="hearts" aria-hidden="true">♡ ♡ ♡</p>
+      <p>Everything runs on your phone. No photos are uploaded.</p>
+      <p class="small">It knows about 117 dog breeds. Mixed breeds get a best guess!</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
