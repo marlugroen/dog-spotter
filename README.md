@@ -3,9 +3,9 @@
 A tiny web app that identifies dog breeds from your phone camera. 
 It runs on your device. Based on TensorFlow.js and MobileNet.
 
-## Test it locally on your Mac device
+## To test it locally
 
-Camera access needs a secure context, and `localhost` counts:
+From a Mac device. Camera access needs a secure context, and `localhost` counts:
 
     cd dog-breed-app
     python3 -m http.server 8000
